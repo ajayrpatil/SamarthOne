@@ -1,6 +1,6 @@
 {
-  "name": "My Web App",
-  "short_name": "MyApp",
+  "name": "Samarth One",
+  "short_name": "SamarthOne",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
