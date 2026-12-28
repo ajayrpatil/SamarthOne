@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Samarth One</title>
+
+  <!-- Brand & Mobile App Meta Tags -->
+  <meta name="theme-color" content="#1e3a8a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Samarth One">
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: #ffffff;
+      color: #334155;
+      z-index: 10;
+      transition: opacity 0.25s ease;
+    }
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 4px solid #e2e8f0;
+      border-top-color: #1e3a8a;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    iframe {
+      border: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div id="loader">
+    <div class="spinner"></div>
+    <div>Loading app...</div>
+  </div>
+
+  <iframe
+    id="appFrame"
+    title="Samarth One"
+    allow="clipboard-write; camera; geolocation"
+    allowfullscreen>
+  </iframe>
+
+  <script>
+    // 1. Point iframe to your GAS Web App (preserving any ?query=params)
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbzcgdSFmFBHVMpSOAO8He5ghcLpDKiQteO1tg0AKeQDN68IM-0b3M1_qTC-UIc8dXoj/exec";
+    const frame = document.getElementById("appFrame");
+    const loader = document.getElementById("loader");
+
+    frame.src = GAS_URL + window.location.search;
+    frame.addEventListener("load", () => {
+      loader.style.opacity = "0";
+      setTimeout(() => loader.remove(), 260);
+    });
+
+    // 2. Register Service Worker so Android offers a native "Install app" option
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
